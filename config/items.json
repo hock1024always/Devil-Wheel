@@ -1,0 +1,42 @@
+{
+  "items": {
+    "converter": {
+      "name": "实弹虚弹转换器",
+      "description": "可以将一颗实弹转换为虚弹，或虚弹转换为实弹",
+      "type": "converter",
+      "effect": "转换一颗子弹的类型"
+    },
+    "knife": {
+      "name": "伤害翻倍刀",
+      "description": "下一次开枪造成的伤害翻倍",
+      "type": "knife",
+      "effect": "伤害翻倍",
+      "duration": 1
+    },
+    "beer": {
+      "name": "退子弹的啤酒",
+      "description": "可以退出一颗子弹，不触发任何效果",
+      "type": "beer",
+      "effect": "退出一颗子弹"
+    },
+    "clip": {
+      "name": "偷别人道具的夹子",
+      "description": "可以随机偷取其他玩家一个道具",
+      "type": "clip",
+      "effect": "偷取其他玩家道具"
+    },
+    "cigarette": {
+      "name": "恢复伤害的烟",
+      "description": "恢复50点生命值",
+      "type": "cigarette",
+      "effect": "恢复50生命值"
+    },
+    "handcuffs": {
+      "name": "锁住对方一回合的手铐",
+      "description": "锁住一个玩家，使其跳过一回合",
+      "type": "handcuffs",
+      "effect": "跳过一回合",
+      "duration": 1
+    }
+  }
+}

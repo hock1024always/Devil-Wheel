@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恶魔轮盘 - 游戏界面</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 恶魔轮盘 - 游戏中</h1>
+            <div class="game-info">
+                <span id="roomInfo">房间: 加载中...</span>
+                <span id="roundInfo">回合: 1</span>
+                <span id="bulletInfo">子弹: 加载中...</span>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <!-- 轮盘区域 -->
+            <div class="game-area">
+                <div class="wheel-container">
+                    <div id="wheel" class="wheel">
+                        <div class="wheel-pointer"></div>
+                    </div>
+                    <button id="spinBtn" class="spin-btn">旋转轮盘</button>
+                </div>
+            </div>
+
+            <!-- 玩家状态区域 -->
+            <div class="players-area">
+                <h3>玩家状态</h3>
+                <div id="playersContainer" class="players-container">
+                    <!-- 动态生成玩家信息 -->
+                </div>
+            </div>
+
+            <!-- 道具区域 -->
+            <div class="items-area">
+                <h3>我的道具</h3>
+                <div id="itemsContainer" class="items-container">
+                    <!-- 动态生成道具 -->
+                </div>
+            </div>
+
+            <!-- 操作区域 -->
+            <div class="actions-area">
+                <h3>操作</h3>
+                <div class="action-buttons">
+                    <button id="startGameBtn" class="btn-primary" style="display: none;">开始游戏</button>
+                    <button id="shootBtn" class="btn-danger">开枪</button>
+                    <button id="useItemBtn" class="btn-secondary">使用道具</button>
+                    <button id="skipBtn" class="btn-warning">跳过回合</button>
+                </div>
+            </div>
+
+            <!-- 游戏日志 -->
+            <div class="log-area">
+                <h3>游戏日志</h3>
+                <div id="gameLog" class="game-log">
+                    <!-- 动态生成日志 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 道具选择模态框 -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>选择道具</h3>
+            <div id="itemList" class="item-list">
+                <!-- 动态生成道具列表 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
