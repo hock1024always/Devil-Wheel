@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恶魔轮盘 - 游戏中</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 顶部信息栏 -->
+        <header class="game-header">
+            <div class="header-left">
+                <span id="roomInfo" class="info-badge">房间: ---</span>
+                <span id="roundInfo" class="info-badge round">第 1 局</span>
+            </div>
+            <div class="header-right">
+                <span id="bulletInfo" class="info-badge bullets">子弹: -/-</span>
+            </div>
+        </header>
+
+        <!-- 主游戏区域 -->
+        <main class="game-main">
+            <!-- 左侧：玩家列表 -->
+            <aside class="players-panel">
+                <h3>玩家</h3>
+                <div id="playersContainer" class="players-list"></div>
+            </aside>
+
+            <!-- 中间：游戏区域 -->
+            <section class="game-area">
+                <!-- 霰弹枪展示 -->
+                <div class="shotgun-area">
+                    <div id="shotgun" class="shotgun">
+                        <div class="shotgun-body">
+                            <div class="barrel">
+                                <div id="bulletChamber" class="chamber"></div>
+                            </div>
+                            <div class="stock"></div>
+                        </div>
+                        <div class="muzzle-flash" id="muzzleFlash"></div>
+                    </div>
+                    <div class="bullet-display">
+                        <span id="bulletCount">-</span>
+                        <small>发子弹</small>
+                    </div>
+                    <div class="bullet-info">
+                        <span class="real-bullet">实弹: <span id="realCount">-</span></span>
+                        <span class="fake-bullet">空弹: <span id="fakeCount">-</span></span>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="action-area">
+                    <div id="waitingMsg" class="waiting-message">
+                        <p>等待玩家加入...</p>
+                        <p class="room-id-display">房间ID: <span id="displayRoomId">---</span></p>
+                    </div>
+                    <button id="startGameBtn" class="btn-primary btn-large" style="display:none;">
+                        开始游戏
+                    </button>
+                    <div id="gameActions" class="game-actions" style="display:none;">
+                        <div class="action-row">
+                            <button id="shootSelfBtn" class="btn-action shoot-self">
+                                <span class="btn-icon">🔫</span>
+                                <span>对自己开枪</span>
+                            </button>
+                            <button id="shootEnemyBtn" class="btn-action shoot-enemy" disabled>
+                                <span class="btn-icon">🎯</span>
+                                <span>对敌人开枪</span>
+                            </button>
+                        </div>
+                        <div class="action-row">
+                            <button id="useItemBtn" class="btn-action use-item">
+                                <span class="btn-icon">🎒</span>
+                                <span>使用道具</span>
+                            </button>
+                            <button id="skipBtn" class="btn-action skip">
+                                <span class="btn-icon">⏭️</span>
+                                <span>跳过回合</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="turnIndicator" class="turn-indicator" style="display:none;">
+                        <span id="turnText">轮到你了！</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧：道具和聊天 -->
+            <aside class="side-panel">
+                <!-- 道具栏 -->
+                <div class="items-panel">
+                    <h3>我的道具</h3>
+                    <div id="itemsContainer" class="items-grid"></div>
+                </div>
+
+                <!-- 聊天区域 -->
+                <div class="chat-panel">
+                    <h3>聊天</h3>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="输入消息..." maxlength="100">
+                        <button id="sendChatBtn">发送</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 游戏日志 -->
+        <div class="game-log-panel">
+            <h3>游戏日志</h3>
+            <div id="gameLog" class="log-content"></div>
+        </div>
+    </div>
+
+    <!-- 道具选择模态框 -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content item-modal">
+            <span class="close-btn">&times;</span>
+            <h3>选择道具使用</h3>
+            <div id="itemSelectList" class="item-select-list"></div>
+        </div>
+    </div>
+
+    <!-- 目标选择模态框 -->
+    <div id="targetModal" class="modal">
+        <div class="modal-content target-modal">
+            <span class="close-btn">&times;</span>
+            <h3>选择目标玩家</h3>
+            <div id="targetSelectList" class="target-select-list"></div>
+        </div>
+    </div>
+
+    <!-- 结果展示模态框 -->
+    <div id="resultModal" class="modal result-modal">
+        <div class="modal-content result-content">
+            <div id="resultIcon" class="result-icon"></div>
+            <h2 id="resultTitle"></h2>
+            <p id="resultMessage"></p>
+            <button id="resultCloseBtn" class="btn-primary">确定</button>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>

@@ -1,11 +1,5 @@
 package models
 
-import (
-	"time"
-
-	"devil-wheel/config"
-)
-
 // 房间状态
 const (
 	RoomStatusWaiting  = "waiting"
@@ -13,86 +7,44 @@ const (
 	RoomStatusFinished = "finished"
 )
 
-// 房间模型
-type Room struct {
-	ID        string `gorm:"primaryKey;type:varchar(36)" json:"id"`
-	Name      string `gorm:"type:varchar(100)" json:"name"`
-	MaxPlayers int   `gorm:"default:4" json:"max_players"`
-	Status    string `gorm:"type:varchar(20);default:'waiting'" json:"status"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+// 游戏状态
+const (
+	GameStatusPlaying  = "playing"
+	GameStatusFinished = "finished"
+)
 
-	// 关联的玩家（一对多）
-	Players []Player `gorm:"foreignKey:RoomID" json:"players"`
-	// 关联的游戏（一对一）
-	Game *Game `gorm:"foreignKey:RoomID" json:"game,omitempty"`
+// 道具类型
+const (
+	ItemMagnifyingGlass = "magnifying_glass" // 放大镜 - 查看当前子弹
+	ItemCigarette       = "cigarette"        // 香烟 - 回复1血
+	ItemHandcuffs       = "handcuffs"        // 手铐 - 跳过对手回合
+	ItemKnife           = "knife"            // 锯子 - 伤害翻倍
+	ItemBeer            = "beer"             // 饮料 - 退掉当前子弹
+	ItemRemote          = "remote"           // 遥控器 - 多人模式改变回合顺序
+)
+
+// 道具信息
+var ItemInfo = map[string]struct {
+	Name        string
+	Description string
+	Emoji       string
+}{
+	ItemMagnifyingGlass: {"放大镜", "查看当前子弹是实弹还是空弹", "🔍"},
+	ItemCigarette:       {"香烟", "恢复1点生命值", "🚬"},
+	ItemHandcuffs:       {"手铐", "使目标玩家跳过下一回合", "⛓️"},
+	ItemKnife:           {"锯子", "下次射击伤害翻倍", "🪚"},
+	ItemBeer:            {"饮料", "退掉当前子弹", "🥤"},
+	ItemRemote:          {"遥控器", "改变回合顺序(多人模式)", "📱"},
 }
 
-// 玩家模型
-type Player struct {
-	ID       string `gorm:"primaryKey;type:varchar(36)" json:"id"`
-	RoomID   string `gorm:"type:varchar(36);index" json:"room_id"`
-	Name     string `gorm:"type:varchar(50)" json:"name"`
-	Health   int    `gorm:"default:100" json:"health"`
-	IsAlive  bool   `gorm:"default:true" json:"is_alive"`
-	Position int    `gorm:"default:0" json:"position"` // 在房间中的位置
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
-
-	// 关联的道具（一对多）
-	Items []PlayerItem `gorm:"foreignKey:PlayerID" json:"items"`
-}
-
-// 玩家道具模型
-type PlayerItem struct {
-	ID       uint   `gorm:"primaryKey" json:"id"`
-	PlayerID string `gorm:"type:varchar(36);index" json:"player_id"`
-	ItemType string `gorm:"type:varchar(20)" json:"item_type"`
-	Quantity int    `gorm:"default:1" json:"quantity"`
-}
-
-// 游戏模型
-type Game struct {
-	ID            uint      `gorm:"primaryKey" json:"id"`
-	RoomID        string    `gorm:"type:varchar(36);uniqueIndex" json:"room_id"`
-	CurrentPlayer int       `gorm:"default:0" json:"current_player"` // 当前玩家索引
-	Round         int       `gorm:"default:1" json:"round"`
-	Status        string    `gorm:"type:varchar(20);default:'waiting'" json:"status"`
-	Bullets       string    `gorm:"type:text" json:"bullets"` // JSON格式存储子弹序列
-	CreatedAt     time.Time `json:"created_at"`
-	UpdatedAt     time.Time `json:"updated_at"`
-}
-
-// 道具配置模型
-type ItemConfig struct {
-	ID          uint    `gorm:"primaryKey" json:"id"`
-	Type        string  `gorm:"type:varchar(20);unique" json:"type"`
-	Name        string  `gorm:"type:varchar(50)" json:"name"`
-	Description string  `gorm:"type:varchar(200)" json:"description"`
-	Probability float64 `gorm:"type:decimal(5,4)" json:"probability"` // 出现概率
-	MaxQuantity int     `gorm:"default:1" json:"max_quantity"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
-}
-
-// 游戏配置模型
-type GameConfig struct {
-	ID         uint    `gorm:"primaryKey" json:"id"`
-	Key        string  `gorm:"type:varchar(50);unique" json:"key"`
-	Value      string  `gorm:"type:text" json:"value"`
-	Category   string  `gorm:"type:varchar(20)" json:"category"`
-	CreatedAt  time.Time `json:"created_at"`
-	UpdatedAt  time.Time `json:"updated_at"`
-}
-
-// 自动迁移数据库表
-func AutoMigrate() error {
-	return config.DB.AutoMigrate(
-		&Room{},
-		&Player{},
-		&PlayerItem{},
-		&Game{},
-		&ItemConfig{},
-		&GameConfig{},
-	)
-}
+// 游戏配置
+const (
+	MaxHealth       = 4 // 最大生命值
+	RoundsPerGame   = 3 // 每场游戏局数
+	MinBulletsRound1 = 2 // 第1局最少子弹
+	MaxBulletsRound1 = 4 // 第1局最多子弹
+	MinBulletsRound2 = 2 // 第2局最少子弹
+	MaxBulletsRound2 = 6 // 第2局最多子弹
+	MinBulletsRound3 = 2 // 第3局最少子弹
+	MaxBulletsRound3 = 8 // 第3局最多子弹
+)

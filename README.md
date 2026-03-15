@@ -1,274 +1,321 @@
 # 恶魔轮盘 (Devil Wheel)
 
-一个基于Web的多人在线恶魔轮盘游戏，支持2-4人同时对战。
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-1.21+-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/WebSocket-实时通信-4FC08D?style=for-the-badge" alt="WebSocket">
+  <img src="https://img.shields.io/badge/Docker-部署-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
+</p>
 
-## 功能特性
+<p align="center">
+  <b>🎯 生死博弈，谁能存活？</b>
+</p>
 
-- 🎯 支持2-4人在线对战
-- 🔫 2-8发随机实弹虚弹
-- 🛠️ 6种特色道具系统
-- 🌐 实时WebSocket通信
-- 📱 响应式前端界面
+<p align="center">
+  一个基于Web的多人在线恶魔轮盘游戏，灵感来源于 Buckshot Roulette，支持2-4人实时对战。
+</p>
 
-## 道具系统
+---
 
-1. **实弹虚弹转换器** - 将一颗实弹转换为虚弹
-2. **伤害翻倍刀** - 下次射击伤害翻倍
-3. **退子弹的啤酒** - 退出一颗子弹
-4. **偷别人道具的夹子** - 随机偷取其他玩家一个道具
-5. **恢复伤害的烟** - 恢复部分生命值
-6. **锁住对方一回合的手铐** - 锁住目标玩家一回合
+## ✨ 功能特性
 
-## 技术架构
+### 🎮 核心玩法
+- **多人对战** - 支持2-4人同时在线对战
+- **三局两胜** - 紧张刺激的三局制博弈
+- **经典机制** - 对自己开枪/对敌人开枪的策略选择
+- **道具系统** - 5种特色道具影响战局
+- **实时通信** - WebSocket低延迟同步
 
-### 后端 (Go + Gin)
-- **框架**: Gin Web Framework
-- **数据库**: MySQL + GORM
-- **实时通信**: WebSocket (gorilla/websocket)
-- **架构**: MVC模式 (main/router/service/models)
+### 👤 用户系统
+- **账号注册/登录** - 完整的用户认证系统
+- **个人资料** - 自定义昵称和头像
+- **战绩统计** - 胜率、胜场等数据统计
+- **好友系统** - 添加好友、查看在线状态
+- **排行榜** - 全服玩家排名
 
-### 前端 (HTML/CSS/JavaScript)
-- **纯前端三件套**: 无框架依赖
-- **响应式设计**: 支持移动端
-- **实时通信**: 原生WebSocket API
+### 💬 社交功能
+- **好友列表** - 查看好友在线状态
+- **好友请求** - 发送/接受好友申请
+- **实时聊天** - 房间内文字聊天
+- **游戏日志** - 完整的游戏过程记录
 
-## 项目结构
+### 🎨 界面设计
+- **现代化UI** - 暗黑风格游戏界面
+- **流畅动画** - 开枪特效、状态切换动画
+- **响应式布局** - 支持桌面端和移动端
+- **视觉反馈** - 丰富的交互动效
 
-```
-Devil-Wheel/
-├── backend/                    # Go后端
-│   ├── main.go                # 程序入口
-│   ├── router/                # 路由层
-│   │   └── router.go
-│   ├── service/               # 业务逻辑层
-│   │   ├── room.go           # 房间管理
-│   │   ├── game.go           # 游戏逻辑
-│   │   ├── item.go           # 道具管理
-│   │   └── websocket.go      # WebSocket服务
-│   ├── models/               # 数据模型
-│   │   └── room.go           # 数据库模型
-│   └── config/               # 配置管理
-│       └── config.go
-├── frontend/                  # 前端页面
-│   ├── index.html            # 首页（组队界面）
-│   ├── game.html             # 游戏界面
-│   ├── css/
-│   │   └── style.css         # 样式文件
-│   └── js/
-│       ├── index.js          # 首页逻辑
-│       └── game.js           # 游戏逻辑
-├── config/                   # 配置文件
-│   └── game.json             # 游戏配置
-└── docs/                     # 文档
-    └── api.md                # API文档
-```
+---
 
-## 快速开始
+## 📸 界面预览
+
+### 大厅界面
+- 顶部导航栏显示用户信息和在线统计
+- 左侧边栏展示好友列表和好友请求
+- 中间区域展示游戏模式选择和房间列表
+- 底部显示全服排行榜
+
+### 游戏界面
+- 左侧玩家列表显示生命值和状态
+- 中间展示霰弹枪和子弹信息
+- 底部操作按钮（对自己开枪/对敌人开枪/道具/跳过）
+- 右侧道具栏和聊天区域
+
+---
+
+## 🚀 快速开始
 
 ### 环境要求
 
-- Go 1.21+
-- MySQL 5.7+
-- Node.js (可选，用于前端开发)
+- **Docker** (推荐) 或 **Go 1.21+**
+- 现代浏览器 (Chrome/Firefox/Safari/Edge)
 
-### 安装依赖
+### 方式一：Docker一键部署（推荐）
 
-```bash
-cd backend
-go mod tidy
-```
-
-### 配置数据库
-
-1. 创建MySQL数据库
-```sql
-CREATE DATABASE devil_wheel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-2. 修改环境变量或config/config.go中的数据库配置
-```go
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=devil_wheel
-```
-
-### 运行项目
-
-```bash
-# 后端
-cd backend
-go run .
-
-# 前端通过浏览器访问 http://localhost:8080
-```
-
-## API文档
-
-详细的API文档请查看 [docs/api.md](docs/api.md)
-
-## 开发进度
-
-### ✅ 已完成 (v1.0.0)
-- [x] 后端基础框架搭建 (Gin + GORM + MySQL)
-- [x] 数据库模型设计和数据持久化
-- [x] 完整的HTTP REST API接口
-- [x] WebSocket实时通信系统
-- [x] 前端响应式页面设计
-- [x] 轮盘转动和子弹生成逻辑
-- [x] 伤害计算和生命值管理
-- [x] 回合管理和玩家轮流系统
-- [x] 完整的6种道具功能实现
-- [x] 轮盘旋转动画效果
-- [x] 实时游戏状态同步
-- [x] 游戏开始/结束流程
-- [x] 完整的API文档
-
-### 🎮 核心功能
-- **房间系统**: 创建/加入/离开房间，支持2-4人游戏
-- **游戏引擎**: 随机子弹生成，实虚弹比例可配置
-- **道具系统**: 6种特色道具，影响游戏进程
-- **实时对战**: WebSocket实时通信，状态同步
-- **动画效果**: 轮盘旋转动画，游戏结果提示
-- **用户界面**: 现代化响应式设计，支持移动端
-
-### 🔄 后续优化
-- [ ] 音效系统
-- [ ] 更多游戏模式
-- [ ] 玩家统计和排行榜
-- [ ] 游戏回放功能
-- [ ] AI对手模式
-- [ ] 国际化支持
-
-## 游戏规则
-
-### 基本规则
-1. **准备阶段**: 玩家创建或加入房间，选择游戏模式（2-4人）
-2. **游戏开始**: 系统随机生成2-8发子弹，实弹比例30%-70%随机
-3. **轮流行动**: 玩家按顺序轮流进行以下操作：
-   - 旋转轮盘（决定下一发是实弹还是虚弹）
-   - 开枪射击
-   - 使用道具
-   - 跳过回合
-
-### 伤害机制
-- **实弹**: 造成50点伤害，生命值降至0时死亡
-- **虚弹**: 不造成伤害，安全通过
-- **特殊效果**: 某些道具可以翻倍伤害或恢复生命
-
-### 道具系统
-游戏中随机分配6种道具，每位玩家初始获得1-3个道具：
-
-1. **实弹虚弹转换器** 🎯
-   - 将下一发实弹转换为虚弹，确保安全
-
-2. **伤害翻倍刀** ⚔️
-   - 下次射击伤害翻倍（100点伤害）
-
-3. **退子弹的啤酒** 🍺
-   - 移除一发子弹，增加安全系数
-
-4. **偷别人道具的夹子** 🛠️
-   - 随机偷取其他玩家一个道具
-
-5. **恢复伤害的烟** 🚬
-   - 恢复25点生命值，最高100点
-
-6. **锁住对方一回合的手铐** ⛓️
-   - 锁住目标玩家，使其跳过一回合
-
-### 胜利条件
-- **最后存活**: 房间内最后一名存活玩家获胜
-- **全员死亡**: 理论上不会发生，总有安全弹
-
-### 特殊说明
-- 游戏开始时，所有玩家生命值为100
-- 子弹序列完全随机，无法预测
-- 道具使用时机很重要，合理分配资源是取胜关键
-
-## 贡献指南
-
-1. Fork 本项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 创建 Pull Request
-
-## 部署说明
-
-### 开发环境
 ```bash
 # 克隆项目
 git clone <repository-url>
-cd devil-wheel
+cd Devil-Wheel
 
-# 启动项目
-./start.bat  # Windows
-# 或手动执行:
-# cd backend && go run .
+# 运行启动脚本
+# Linux/macOS
+./start.sh
+
+# Windows
+start.bat
 ```
 
-### 生产环境
+访问 http://localhost:8080 开始游戏
+
+### 方式二：源码运行
+
 ```bash
-# 1. 配置环境变量
-export DB_HOST=your_mysql_host
-export DB_PORT=3306
-export DB_USER=your_username
-export DB_PASSWORD=your_password
-export DB_NAME=devil_wheel
-
-# 2. 编译项目
+# 进入后端目录
 cd backend
+
+# 下载依赖
+go mod tidy
+
+# 运行服务
+go run .
+
+# 或编译后运行
 go build -o devil-wheel .
-
-# 3. 运行服务
 ./devil-wheel
-
-# 4. 配置反向代理 (Nginx示例)
-server {
-    listen 80;
-    server_name your-domain.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-
-    location /ws {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-    }
-}
 ```
 
-### Docker部署
-```dockerfile
-FROM golang:1.21-alpine AS builder
-WORKDIR /app
-COPY backend/ .
-RUN go mod tidy && go build -o devil-wheel .
+访问 http://localhost:8080
 
-FROM alpine:latest
-RUN apk --no-cache add ca-certificates
-WORKDIR /root/
-COPY --from=builder /app/devil-wheel .
-COPY --from=builder /app/static ./static
-CMD ["./devil-wheel"]
+---
+
+## 📖 使用指南
+
+### 1. 注册/登录
+1. 点击右上角"注册"按钮创建账号
+2. 或使用已有账号点击"登录"
+3. 登录后可查看好友列表和个人战绩
+
+### 2. 添加好友
+1. 在左侧边栏点击"+添加"按钮
+2. 输入好友的用户名或昵称搜索
+3. 点击"添加"发送好友请求
+4. 在"好友请求"中接受请求
+
+### 3. 创建房间
+1. 选择游戏模式（双人/三人/四人）
+2. 输入房间名称
+3. 点击"创建并进入"
+
+### 4. 加入房间
+1. 在房间列表中点击"加入"按钮
+2. 或输入房间ID和昵称直接加入
+
+### 5. 开始游戏
+1. 房主在所有玩家加入后点击"开始游戏"
+2. 每回合选择行动：
+   - **对自己开枪** - 空弹可继续，实弹扣血换人
+   - **对敌人开枪** - 无论结果都换人
+   - **使用道具** - 使用各种道具
+   - **跳过回合** - 放弃本回合
+
+---
+
+## 🎲 游戏规则详解
+
+### 基础规则
+
+| 项目 | 说明 |
+|------|------|
+| 初始生命 | 每位玩家4点生命值 |
+| 伤害 | 实弹造成1点伤害（锯子效果翻倍） |
+| 出局 | 生命值归零即出局 |
+| 胜利条件 | 三局两胜制 |
+
+### 子弹机制
+
+每局随机装填2-8发子弹：
+- **第1局**: 2-4发子弹
+- **第2局**: 2-6发子弹
+- **第3局**: 2-8发子弹
+
+子弹比例随机，至少包含1发实弹和1发空弹。
+
+### 道具系统
+
+| 道具 | 图标 | 效果 |
+|------|------|------|
+| 放大镜 | 🔍 | 查看当前子弹类型 |
+| 香烟 | 🚬 | 恢复1点生命值 |
+| 手铐 | ⛓️ | 使目标跳过下一回合 |
+| 锯子 | 🪚 | 下次射击伤害翻倍 |
+| 饮料 | 🥤 | 退掉当前子弹 |
+
+### 回合流程
+
+```
+1. 当前玩家回合开始
+   ↓
+2. 选择行动：
+   - 对自己开枪 → 空弹继续/实弹扣血换人
+   - 对敌人开枪 → 射击后换人
+   - 使用道具 → 执行道具效果
+   - 跳过回合 → 直接换人
+   ↓
+3. 检查游戏状态
+   - 只剩1人存活 → 本局结束
+   - 子弹用完 → 重新装填
+   ↓
+4. 切换到下一位玩家
 ```
 
-## 技术特点
+---
 
-- **高性能**: Go语言编写，后端性能优异
-- **实时通信**: WebSocket保证低延迟游戏体验
-- **可扩展**: 模块化设计，易于添加新功能
-- **跨平台**: 支持Windows、Linux、macOS
-- **响应式**: 前端适配各种设备屏幕
+## 🏗️ 项目架构
 
-## 贡献指南
+```
+Devil-Wheel/
+├── backend/                    # Go后端服务
+│   ├── main.go                # 程序入口
+│   ├── config/                # 配置和内存存储
+│   │   └── config.go          # 全局存储定义
+│   ├── models/                # 数据模型
+│   │   └── room.go            # 游戏常量定义
+│   ├── router/                # 路由配置
+│   │   └── router.go          # API路由
+│   └── service/               # 业务逻辑
+│       ├── user.go            # 用户系统
+│       ├── friend.go          # 好友系统
+│       ├── room.go            # 房间管理
+│       ├── game.go            # 游戏核心逻辑
+│       ├── websocket.go       # WebSocket服务
+│       ├── chat.go            # 聊天服务
+│       └── item.go            # 道具配置
+├── static/                     # 前端静态文件
+│   ├── index.html             # 大厅页面
+│   ├── game.html              # 游戏页面
+│   ├── css/style.css          # 样式文件
+│   └── js/                    # JavaScript文件
+│       ├── index.js           # 大厅逻辑
+│       └── game.js            # 游戏逻辑
+├── Dockerfile                 # Docker构建
+├── docker-compose.yml         # Docker编排
+├── start.sh                   # Linux/macOS启动
+├── start.bat                  # Windows启动
+└── README.md                  # 说明文档
+```
+
+---
+
+## 🔌 API接口文档
+
+### 用户相关
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | /api/user/register | 用户注册 |
+| POST | /api/user/login | 用户登录 |
+| GET | /api/user/:id/profile | 获取用户信息 |
+| POST | /api/user/profile/update | 更新用户信息 |
+| POST | /api/user/:id/logout | 用户登出 |
+| GET | /api/user/:id/stats | 获取用户统计 |
+| GET | /api/leaderboard | 获取排行榜 |
+
+### 好友相关
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | /api/friend/search | 搜索用户 |
+| POST | /api/friend/add | 添加好友 |
+| GET | /api/friend/:userId/requests | 获取好友请求 |
+| POST | /api/friend/respond | 响应好友请求 |
+| GET | /api/friend/:userId/list | 获取好友列表 |
+| GET | /api/friend/:userId/online | 获取在线好友 |
+| POST | /api/friend/:userId/remove/:friendId | 删除好友 |
+
+### 房间相关
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | /api/room/create | 创建房间 |
+| POST | /api/room/join | 加入房间 |
+| GET | /api/room/:id | 获取房间信息 |
+| POST | /api/room/:id/leave | 离开房间 |
+| POST | /api/room/:id/start | 开始游戏 |
+| GET | /api/room/list | 获取房间列表 |
+
+### 游戏相关
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | /api/game/:id/action | 执行游戏动作 |
+| GET | /api/game/:id/status | 获取游戏状态 |
+
+### WebSocket
+
+连接地址: `ws://host/ws/:roomId?player_id=xxx`
+
+消息类型：
+- `player_joined` - 玩家加入
+- `player_left` - 玩家离开
+- `game_started` - 游戏开始
+- `shoot_result` - 射击结果
+- `item_used` - 道具使用
+- `turn_changed` - 回合切换
+- `round_end` - 局结束
+- `game_end` - 游戏结束
+- `chat` - 聊天消息
+
+---
+
+## 🛠️ 开发计划
+
+### 已完成 ✅
+- [x] 用户注册/登录系统
+- [x] 好友系统（添加/删除/在线状态）
+- [x] 2-4人房间系统
+- [x] 三局两胜游戏机制
+- [x] 5种道具系统
+- [x] 实时WebSocket通信
+- [x] 游戏内聊天
+- [x] 排行榜系统
+- [x] 响应式UI设计
+- [x] Docker一键部署
+
+### 计划中 📋
+- [ ] 数据库持久化（MySQL/Redis）
+- [ ] AI对手模式
+- [ ] 观战模式
+- [ ] 游戏回放
+- [ ] 更多道具类型
+- [ ] 音效系统
+- [ ] 移动端APP
+- [ ] 国际化支持
+
+---
+
+## 🤝 贡献指南
+
+欢迎提交Issue和Pull Request！
 
 1. Fork 本项目
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
@@ -276,6 +323,22 @@ CMD ["./devil-wheel"]
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 创建 Pull Request
 
-## 许可证
+---
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
+## 📄 许可证
+
+本项目采用 [MIT](LICENSE) 许可证
+
+---
+
+## 🙏 致谢
+
+- 灵感来源于 [Buckshot Roulette](https://store.steampowered.com/app/2835570/Buckshot_Roulette/)
+- 使用 [Gin](https://github.com/gin-gonic/gin) Web框架
+- 使用 [Gorilla WebSocket](https://github.com/gorilla/websocket) 实现实时通信
+
+---
+
+<p align="center">
+  <b>🎮 享受游戏，愿运气与你同在！</b>
+</p>

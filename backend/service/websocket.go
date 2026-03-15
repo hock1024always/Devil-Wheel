@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"devil-wheel/config"
-	"devil-wheel/models"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
@@ -14,45 +13,39 @@ import (
 
 // WebSocket连接管理器
 type WSManager struct {
-	clients   map[string]*WSClient // roomID -> client
-	broadcast chan WSMessage       // 广播消息通道
+	clients   map[string]map[*WSClient]bool // roomID -> clients
+	broadcast chan WSMessage
 	mutex     sync.RWMutex
 }
 
 type WSClient struct {
-	roomID string
-	conn   *websocket.Conn
-	send   chan WSMessage
+	roomID   string
+	playerID string
+	conn     *websocket.Conn
+	send     chan WSMessage
 }
 
 type WSMessage struct {
-	Type    string      `json:"type"`
-	Data    interface{} `json:"data"`
-	RoomID  string      `json:"room_id,omitempty"`
-	PlayerID string     `json:"player_id,omitempty"`
+	Type   string      `json:"type"`
+	Data   interface{} `json:"data"`
+	RoomID string      `json:"room_id,omitempty"`
 }
 
 var wsManager = &WSManager{
-	clients:   make(map[string]*WSClient),
-	broadcast: make(chan WSMessage, 256),
+	clients:   make(map[string]map[*WSClient]bool),
+	broadcast: make(chan WSMessage, 1024),
 }
 
 var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool {
-		return true // 允许跨域，生产环境需要限制
+		return true // 允许跨域
 	},
 }
 
 // HandleWebSocket 处理WebSocket连接
 func HandleWebSocket(c *gin.Context) {
 	roomID := c.Param("roomId")
-
-	// 验证房间存在
-	var room models.Room
-	if err := config.DB.First(&room, "id = ?", roomID).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "房间不存在"})
-		return
-	}
+	playerID := c.Query("player_id")
 
 	// 升级HTTP连接为WebSocket
 	conn, err := upgrader.Upgrade(c.Writer, c.Request, nil)
@@ -63,39 +56,57 @@ func HandleWebSocket(c *gin.Context) {
 
 	// 创建客户端
 	client := &WSClient{
-		roomID: roomID,
-		conn:   conn,
-		send:   make(chan WSMessage, 256),
+		roomID:   roomID,
+		playerID: playerID,
+		conn:     conn,
+		send:     make(chan WSMessage, 256),
 	}
 
 	// 注册客户端
 	wsManager.mutex.Lock()
-	wsManager.clients[roomID] = client
+	if wsManager.clients[roomID] == nil {
+		wsManager.clients[roomID] = make(map[*WSClient]bool)
+	}
+	wsManager.clients[roomID][client] = true
 	wsManager.mutex.Unlock()
 
-	log.Printf("玩家加入房间 %s 的WebSocket连接", roomID)
+	// 保存连接信息
+	config.WSMu.Lock()
+	config.WSConnections[playerID] = &config.WSConnection{
+		RoomID:   roomID,
+		PlayerID: playerID,
+	}
+	config.WSMu.Unlock()
+
+	log.Printf("玩家 %s 加入房间 %s 的WebSocket连接", playerID, roomID)
 
 	// 启动读写协程
 	go client.writePump()
 	go client.readPump()
 }
 
-// 广播消息到房间
+// BroadcastToRoom 广播消息到房间
 func BroadcastToRoom(roomID string, message WSMessage) {
 	message.RoomID = roomID
-	select {
-	case wsManager.broadcast <- message:
-	default:
-		log.Println("广播通道已满")
-	}
+	wsManager.broadcast <- message
 }
 
 // 读取消息
 func (c *WSClient) readPump() {
 	defer func() {
 		wsManager.mutex.Lock()
-		delete(wsManager.clients, c.roomID)
+		if clients, ok := wsManager.clients[c.roomID]; ok {
+			delete(clients, c)
+			if len(clients) == 0 {
+				delete(wsManager.clients, c.roomID)
+			}
+		}
 		wsManager.mutex.Unlock()
+
+		config.WSMu.Lock()
+		delete(config.WSConnections, c.playerID)
+		config.WSMu.Unlock()
+
 		c.conn.Close()
 	}()
 
@@ -103,12 +114,11 @@ func (c *WSClient) readPump() {
 		var message WSMessage
 		err := c.conn.ReadJSON(&message)
 		if err != nil {
-			log.Println("读取WebSocket消息失败:", err)
 			break
 		}
 
 		// 处理消息
-		handleWSMessage(c.roomID, message)
+		handleWSMessage(c.roomID, c.playerID, message)
 	}
 }
 
@@ -118,9 +128,11 @@ func (c *WSClient) writePump() {
 
 	for {
 		select {
-		case message := <-c.send:
+		case message, ok := <-c.send:
+			if !ok {
+				return
+			}
 			if err := c.conn.WriteJSON(message); err != nil {
-				log.Println("写入WebSocket消息失败:", err)
 				return
 			}
 		}
@@ -128,45 +140,72 @@ func (c *WSClient) writePump() {
 }
 
 // 处理WebSocket消息
-func handleWSMessage(roomID string, message WSMessage) {
+func handleWSMessage(roomID string, playerID string, message WSMessage) {
 	switch message.Type {
-	case "join":
-		// 玩家加入消息
+	case "chat":
+		// 聊天消息
+		if data, ok := message.Data.(map[string]interface{}); ok {
+			if msg, ok := data["message"].(string); ok {
+				player := config.Store.Players[playerID]
+				if player != nil {
+					chatMsg := config.ChatMessage{
+						RoomID:     roomID,
+						PlayerID:   playerID,
+						PlayerName: player.Name,
+						Message:    msg,
+						Timestamp:  getCurrentTimestamp(),
+					}
+
+					// 保存聊天消息
+					config.ChatMu.Lock()
+					config.ChatMessages[roomID] = append(config.ChatMessages[roomID], chatMsg)
+					// 最多保留100条消息
+					if len(config.ChatMessages[roomID]) > 100 {
+						config.ChatMessages[roomID] = config.ChatMessages[roomID][len(config.ChatMessages[roomID])-100:]
+					}
+					config.ChatMu.Unlock()
+
+					BroadcastToRoom(roomID, WSMessage{
+						Type: "chat",
+						Data: chatMsg,
+					})
+				}
+			}
+		}
+	case "ping":
+		// 心跳
 		BroadcastToRoom(roomID, WSMessage{
-			Type: "player_joined",
-			Data: message.Data,
+			Type: "pong",
+			Data: gin.H{"player_id": playerID},
 		})
-	case "game_action":
-		// 游戏动作
-		BroadcastToRoom(roomID, WSMessage{
-			Type: "game_update",
-			Data: message.Data,
-		})
-	default:
-		log.Printf("未知消息类型: %s", message.Type)
 	}
 }
 
-// 初始化WebSocket管理器
+// 运行消息广播
 func init() {
 	go wsManager.run()
 }
 
-// 运行消息广播
 func (m *WSManager) run() {
 	for {
 		select {
 		case message := <-m.broadcast:
 			m.mutex.RLock()
-			if client, exists := m.clients[message.RoomID]; exists {
-				select {
-				case client.send <- message:
-				default:
-					close(client.send)
-					delete(m.clients, message.RoomID)
+			if clients, ok := m.clients[message.RoomID]; ok {
+				for client := range clients {
+					select {
+					case client.send <- message:
+					default:
+						close(client.send)
+						delete(clients, client)
+					}
 				}
 			}
 			m.mutex.RUnlock()
 		}
 	}
+}
+
+func getCurrentTimestamp() int64 {
+	return 0 // 简化处理
 }

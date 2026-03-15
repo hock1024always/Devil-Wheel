@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恶魔轮盘 - Devil Wheel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <span class="logo-icon">🎯</span>
+                <span class="brand-text">恶魔轮盘</span>
+            </div>
+            <div class="nav-user" id="navUserSection">
+                <button id="loginBtn" class="btn-nav">登录</button>
+                <button id="registerBtn" class="btn-nav btn-primary">注册</button>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧边栏：用户信息和好友列表 -->
+            <aside class="sidebar" id="sidebar">
+                <!-- 未登录状态 -->
+                <div class="guest-panel" id="guestPanel">
+                    <div class="guest-icon">👤</div>
+                    <p>登录后可查看好友和战绩</p>
+                    <button class="btn-primary" onclick="showLoginModal()">立即登录</button>
+                </div>
+
+                <!-- 已登录状态 -->
+                <div class="user-panel" id="userPanel" style="display:none;">
+                    <div class="user-card">
+                        <div class="user-avatar" id="userAvatar">🎮</div>
+                        <div class="user-info">
+                            <h3 id="userNickname">玩家</h3>
+                            <p id="userStats">胜场: 0 | 胜率: 0%</p>
+                        </div>
+                    </div>
+
+                    <!-- 好友列表 -->
+                    <div class="friends-section">
+                        <div class="section-header">
+                            <h4>好友列表</h4>
+                            <button class="btn-small" id="addFriendBtn">+添加</button>
+                        </div>
+                        <div class="friends-tabs">
+                            <button class="tab-btn active" data-tab="all">全部</button>
+                            <button class="tab-btn" data-tab="online">在线</button>
+                        </div>
+                        <div class="friends-list" id="friendsList">
+                            <p class="empty-text">暂无好友</p>
+                        </div>
+                    </div>
+
+                    <!-- 好友请求 -->
+                    <div class="friend-requests" id="friendRequests" style="display:none;">
+                        <div class="section-header">
+                            <h4>好友请求</h4>
+                            <span class="badge" id="requestCount">0</span>
+                        </div>
+                        <div class="requests-list" id="requestsList"></div>
+                    </div>
+
+                    <button class="btn-logout" id="logoutBtn">退出登录</button>
+                </div>
+            </aside>
+
+            <!-- 中间内容区 -->
+            <div class="content-area">
+                <!-- 欢迎横幅 -->
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <h1>恶魔轮盘</h1>
+                        <p class="hero-subtitle">生死博弈，谁能存活？</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-num" id="onlinePlayers">0</span>
+                                <span class="stat-label">在线玩家</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num" id="activeRooms">0</span>
+                                <span class="stat-label">活跃房间</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-decoration">
+                        <div class="roulette-preview">🎯</div>
+                    </div>
+                </section>
+
+                <!-- 游戏模式选择 -->
+                <section class="game-modes">
+                    <h2 class="section-title">选择游戏模式</h2>
+                    <div class="mode-cards">
+                        <div class="mode-card" data-players="2">
+                            <div class="mode-glow"></div>
+                            <div class="mode-content">
+                                <div class="mode-icon">⚔️</div>
+                                <h3>双人对决</h3>
+                                <p>经典1v1对决，考验心理博弈</p>
+                                <div class="mode-players">👤 vs 👤</div>
+                            </div>
+                            <button class="btn-create">创建房间</button>
+                        </div>
+                        <div class="mode-card" data-players="3">
+                            <div class="mode-glow"></div>
+                            <div class="mode-content">
+                                <div class="mode-icon">🔥</div>
+                                <h3>三人混战</h3>
+                                <p>三方博弈，策略更加复杂</p>
+                                <div class="mode-players">👤 vs 👤 vs 👤</div>
+                            </div>
+                            <button class="btn-create">创建房间</button>
+                        </div>
+                        <div class="mode-card" data-players="4">
+                            <div class="mode-glow"></div>
+                            <div class="mode-content">
+                                <div class="mode-icon">💀</div>
+                                <h3>四人大战</h3>
+                                <p>终极混战，生存难度MAX</p>
+                                <div class="mode-players">👤 vs 👤 vs 👤 vs 👤</div>
+                            </div>
+                            <button class="btn-create">创建房间</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 加入房间 -->
+                <section class="join-section">
+                    <div class="join-card">
+                        <h3>加入现有房间</h3>
+                        <div class="join-form">
+                            <input type="text" id="roomIdInput" placeholder="输入房间ID" maxlength="8">
+                            <input type="text" id="playerNameInput" placeholder="输入你的昵称" maxlength="12">
+                            <button id="joinBtn" class="btn-secondary">加入房间</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 房间列表 -->
+                <section class="room-list-section">
+                    <div class="section-header-row">
+                        <h2 class="section-title">等待中的房间</h2>
+                        <button id="refreshBtn" class="btn-icon">🔄</button>
+                    </div>
+                    <div id="roomListContainer" class="room-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">📭</span>
+                            <p>暂无等待中的房间</p>
+                            <p class="empty-hint">创建一个房间开始游戏吧！</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 排行榜 -->
+                <section class="leaderboard-section">
+                    <h2 class="section-title">🏆 排行榜</h2>
+                    <div class="leaderboard-table" id="leaderboardTable">
+                        <div class="leaderboard-empty">加载中...</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 登录模态框 -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <div class="modal-tabs">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+
+                <!-- 登录表单 -->
+                <div class="tab-content active" id="loginTab">
+                    <h3>欢迎回来</h3>
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <input type="text" id="loginUsername" placeholder="输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" id="loginPassword" placeholder="输入密码">
+                    </div>
+                    <button id="doLoginBtn" class="btn-primary btn-large">登录</button>
+                </div>
+
+                <!-- 注册表单 -->
+                <div class="tab-content" id="registerTab">
+                    <h3>创建账号</h3>
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <input type="text" id="regUsername" placeholder="3-20位字母数字">
+                    </div>
+                    <div class="form-group">
+                        <label>昵称</label>
+                        <input type="text" id="regNickname" placeholder="显示名称">
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" id="regPassword" placeholder="至少6位">
+                    </div>
+                    <button id="doRegisterBtn" class="btn-primary btn-large">注册</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 创建房间模态框 -->
+        <div id="createModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>创建房间</h3>
+                <div class="form-group">
+                    <label>房间名称</label>
+                    <input type="text" id="roomNameInput" placeholder="给你的房间起个名字" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label>游戏人数: <span id="playerCountDisplay">2</span>人</label>
+                    <div class="player-preview">
+                        <span>👤</span>
+                        <span id="previewPlayer2">👤</span>
+                        <span id="previewPlayer3" style="display:none;">👤</span>
+                        <span id="previewPlayer4" style="display:none;">👤</span>
+                    </div>
+                </div>
+                <button id="confirmCreateBtn" class="btn-primary btn-large">创建并进入</button>
+            </div>
+        </div>
+
+        <!-- 添加好友模态框 -->
+        <div id="addFriendModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>添加好友</h3>
+                <div class="form-group">
+                    <label>搜索用户</label>
+                    <div class="search-box">
+                        <input type="text" id="searchUserInput" placeholder="输入用户名或昵称">
+                        <button id="searchUserBtn">搜索</button>
+                    </div>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- 提示消息 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/static/js/index.js"></script>
+</body>
+</html>

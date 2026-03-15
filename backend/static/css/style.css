@@ -1,0 +1,1809 @@
+/* ========================================
+   恶魔轮盘 - Devil Wheel
+   优化版样式文件
+   ======================================== */
+
+/* CSS变量 */
+:root {
+    --primary-color: #e74c3c;
+    --primary-dark: #c0392b;
+    --primary-light: #ff6b5b;
+    --secondary-color: #3498db;
+    --secondary-dark: #2980b9;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --dark-bg: #0f0f1a;
+    --darker-bg: #0a0a12;
+    --card-bg: #1a1a2e;
+    --card-hover: #252542;
+    --border-color: #2d2d44;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --text-muted: #6a6a7a;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 30px rgba(231, 76, 60, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gradient-primary: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    --gradient-dark: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+}
+
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--darker-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ========================================
+   应用容器
+   ======================================== */
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   顶部导航
+   ======================================== */
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(15, 15, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 32px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(231, 76, 60, 0.5)); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 15px rgba(231, 76, 60, 0.8)); }
+}
+
+.brand-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary-color), var(--warning-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-user {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-nav {
+    padding: 8px 20px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-nav:hover {
+    border-color: var(--primary-color);
+    background: rgba(231, 76, 60, 0.1);
+}
+
+/* ========================================
+   主内容区布局
+   ======================================== */
+
+.main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    flex: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ========================================
+   侧边栏
+   ======================================== */
+
+.sidebar {
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    overflow-y: auto;
+    max-height: calc(100vh - 70px);
+    position: sticky;
+    top: 70px;
+}
+
+/* 访客面板 */
+.guest-panel {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.guest-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.guest-panel p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* 用户面板 */
+.user-panel {
+    animation: fadeIn 0.3s ease;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: var(--gradient-dark);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.3);
+}
+
+.user-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* 好友区域 */
+.friends-section {
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h4 {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.btn-small {
+    padding: 4px 12px;
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-small:hover {
+    background: var(--secondary-dark);
+}
+
+.friends-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.friends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.friend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.friend-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.friend-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--card-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.friend-info {
+    flex: 1;
+}
+
+.friend-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.friend-status {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.friend-status.online {
+    color: var(--success-color);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+
+.status-dot.online {
+    background: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
+}
+
+/* 好友请求 */
+.friend-requests {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(243, 156, 18, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+.badge {
+    background: var(--warning-color);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.request-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.request-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-tiny {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.btn-tiny.accept {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-tiny.reject {
+    background: var(--text-muted);
+    color: white;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-logout:hover {
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+/* ========================================
+   内容区域
+   ======================================== */
+
+.content-area {
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* 欢迎横幅 */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    padding: 40px;
+    background: var(--gradient-dark);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(231, 76, 60, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, var(--primary-color), var(--warning-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-num {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.hero-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roulette-preview {
+    font-size: 120px;
+    animation: spin 10s linear infinite;
+    filter: drop-shadow(0 0 30px rgba(231, 76, 60, 0.5));
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 游戏模式 */
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-modes {
+    margin-bottom: 30px;
+}
+
+.mode-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.mode-card {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-glow);
+}
+
+.mode-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.mode-card:hover .mode-glow {
+    opacity: 1;
+}
+
+.mode-content {
+    padding: 30px;
+    text-align: center;
+}
+
+.mode-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.mode-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.mode-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.mode-players {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.btn-create {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mode-card:hover .btn-create {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* 加入房间 */
+.join-section {
+    margin-bottom: 30px;
+}
+
+.join-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+}
+
+.join-card h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.join-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.join-form input {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--darker-bg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.join-form input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+/* 房间列表 */
+.room-list-section {
+    margin-bottom: 30px;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--card-hover);
+    transform: rotate(180deg);
+}
+
+.room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.room-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.room-item:hover {
+    background: var(--card-hover);
+    border-color: var(--secondary-color);
+}
+
+.room-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.room-info p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.room-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.room-players-badge {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    color: var(--text-secondary);
+}
+
+.empty-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.empty-hint {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: var(--text-muted);
+}
+
+/* 排行榜 */
+.leaderboard-section {
+    margin-bottom: 30px;
+}
+
+.leaderboard-table {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px 100px;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.leaderboard-row:hover {
+    background: var(--card-hover);
+}
+
+.leaderboard-row.header {
+    background: rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.leaderboard-row:last-child {
+    border-bottom: none;
+}
+
+.rank {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.rank.top3 {
+    color: var(--warning-color);
+}
+
+.player-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* ========================================
+   按钮样式
+   ======================================== */
+
+.btn-primary, .btn-secondary {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-dark);
+}
+
+.btn-large {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   模态框样式
+   ======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 400px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    animation: modalIn 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-btn:hover {
+    color: var(--primary-color);
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.modal-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.modal-tabs .tab-btn {
+    flex: initial;
+    padding: 10px 25px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.modal-tabs .tab-btn.active {
+    color: var(--primary-color);
+}
+
+.modal-tabs .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--darker-bg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.search-results {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: var(--darker-bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.player-preview {
+    display: flex;
+    gap: 10px;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+/* Toast提示 */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--card-bg);
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary-color);
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast.success {
+    border-left-color: var(--success-color);
+}
+
+.toast.error {
+    border-left-color: var(--danger-color);
+}
+
+.toast.warning {
+    border-left-color: var(--warning-color);
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .mode-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .join-form {
+        flex-direction: column;
+    }
+
+    .modal-content {
+        min-width: auto;
+        margin: 20px;
+    }
+
+    .top-nav {
+        padding: 15px 20px;
+    }
+
+    .brand-text {
+        display: none;
+    }
+}
+
+/* 游戏页面样式 */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-left, .header-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.info-badge {
+    padding: 8px 16px;
+    background: var(--darker-bg);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+}
+
+.info-badge.round {
+    background: rgba(231, 76, 60, 0.2);
+    border-color: var(--primary-color);
+    color: var(--primary-light);
+}
+
+.info-badge.bullets {
+    background: rgba(243, 156, 18, 0.2);
+    border-color: var(--warning-color);
+    color: var(--warning-color);
+}
+
+.game-main {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 玩家面板 */
+.players-panel {
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.players-panel h3 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+.players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.player-card {
+    background: var(--darker-bg);
+    border-radius: 12px;
+    padding: 15px;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.player-card.current {
+    border-color: var(--success-color);
+    box-shadow: 0 0 20px rgba(39, 174, 96, 0.2);
+}
+
+.player-card.dead {
+    opacity: 0.5;
+    filter: grayscale(0.8);
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.player-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.player-status {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.player-status.alive {
+    background: rgba(39, 174, 96, 0.2);
+    color: var(--success-color);
+}
+
+.player-status.dead {
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.health-bar {
+    display: flex;
+    gap: 6px;
+}
+
+.health-point {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: var(--transition);
+}
+
+.health-point.full {
+    background: var(--success-color);
+    box-shadow: 0 0 10px rgba(39, 174, 96, 0.5);
+}
+
+/* 游戏区域 */
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: radial-gradient(ellipse at center, rgba(26, 26, 46, 0.8) 0%, var(--darker-bg) 100%);
+    position: relative;
+}
+
+/* 霰弹枪 */
+.shotgun-area {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.shotgun {
+    position: relative;
+    display: inline-block;
+    transition: var(--transition);
+}
+
+.shotgun.recoil {
+    animation: recoil 0.3s ease;
+}
+
+@keyframes recoil {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-20px) rotate(-2deg); }
+    100% { transform: translateX(0); }
+}
+
+.shotgun-body {
+    display: flex;
+    align-items: center;
+}
+
+.barrel {
+    width: 220px;
+    height: 45px;
+    background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    border-radius: 8px;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.chamber {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
+    background: #0f0f0f;
+    border-radius: 50%;
+    border: 2px solid #333;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.stock {
+    width: 90px;
+    height: 70px;
+    background: linear-gradient(180deg, #8B4513 0%, #5D3A1A 100%);
+    border-radius: 0 12px 12px 0;
+    margin-left: -5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.muzzle-flash {
+    position: absolute;
+    left: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 120px;
+    height: 80px;
+    background: radial-gradient(ellipse at right,
+        rgba(255, 220, 100, 1) 0%,
+        rgba(255, 150, 50, 0.8) 20%,
+        rgba(255, 80, 0, 0.4) 50%,
+        transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.muzzle-flash.active {
+    animation: flash 0.4s ease-out;
+}
+
+@keyframes flash {
+    0% { opacity: 1; transform: translateY(-50%) scale(1); }
+    50% { opacity: 0.8; transform: translateY(-50%) scale(1.3); }
+    100% { opacity: 0; transform: translateY(-50%) scale(1.5); }
+}
+
+.bullet-display {
+    margin-top: 25px;
+}
+
+.bullet-display .count {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-shadow: 0 0 20px rgba(231, 76, 60, 0.5);
+}
+
+.bullet-display small {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-left: 10px;
+}
+
+.bullet-info {
+    margin-top: 15px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.real-bullet {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.fake-bullet {
+    color: var(--text-secondary);
+}
+
+/* 操作区域 */
+.action-area {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.waiting-message {
+    padding: 40px;
+}
+
+.waiting-message h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+}
+
+.room-id-display {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--warning-color);
+    text-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
+    letter-spacing: 2px;
+}
+
+.game-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.action-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-action {
+    flex: 1;
+    max-width: 200px;
+    padding: 20px;
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-action::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.btn-action:hover::before {
+    left: 100%;
+}
+
+.btn-action .btn-icon {
+    font-size: 2rem;
+}
+
+.shoot-self {
+    background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+.shoot-self:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+}
+
+.shoot-enemy {
+    background: var(--gradient-primary);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.shoot-enemy:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+}
+
+.use-item {
+    background: linear-gradient(135deg, #9b59b6 0%, #7d3c98 100%);
+    box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
+}
+
+.use-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(155, 89, 182, 0.4);
+}
+
+.skip {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    box-shadow: 0 4px 15px rgba(149, 165, 166, 0.3);
+}
+
+.btn-action:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.turn-indicator {
+    margin-top: 30px;
+    padding: 18px 40px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    animation: glow 1.5s infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(39, 174, 96, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(39, 174, 96, 0.6); }
+}
+
+/* 侧边面板 */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border-left: 1px solid var(--border-color);
+}
+
+.items-panel {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.items-panel h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.item-card {
+    background: var(--darker-bg);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.item-card:hover {
+    border-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+.item-card.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.item-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.item-name {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.item-count {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--primary-color);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* 聊天面板 */
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    min-height: 0;
+}
+
+.chat-panel h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: var(--darker-bg);
+    border-radius: 12px;
+}
+
+.chat-message {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.chat-message.system {
+    background: rgba(52, 152, 219, 0.15);
+    color: var(--secondary-color);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.chat-message .sender {
+    font-weight: 600;
+    color: var(--warning-color);
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.chat-message .text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--darker-bg);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.chat-input input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.chat-input button {
+    padding: 12px 20px;
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.chat-input button:hover {
+    background: var(--secondary-dark);
+}
+
+/* 游戏日志 */
+.game-log-panel {
+    background: var(--darker-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 15px 30px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.game-log-panel h3 {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+}
+
+.log-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.log-entry {
+    background: var(--card-bg);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    border-left: 3px solid transparent;
+}
+
+.log-entry.damage {
+    border-left-color: var(--danger-color);
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.log-entry.heal {
+    border-left-color: var(--success-color);
+    background: rgba(39, 174, 96, 0.1);
+}
+
+.log-entry.item {
+    border-left-color: #9b59b6;
+    background: rgba(155, 89, 182, 0.1);
+}
+
+/* 道具选择列表 */
+.item-select-list, .target-select-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.item-option, .target-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: var(--darker-bg);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.item-option:hover, .target-option:hover {
+    background: var(--card-hover);
+    border-color: var(--secondary-color);
+}
+
+.item-option-icon, .target-option-icon {
+    font-size: 2.5rem;
+}
+
+.item-option-info h4, .target-option-info h4 {
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.item-option-info p, .target-option-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 结果模态框 */
+.result-modal .result-content {
+    text-align: center;
+    padding: 50px;
+}
+
+.result-icon {
+    font-size: 80px;
+    margin-bottom: 25px;
+    animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.result-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.result-content p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* 空文本 */
+.empty-text {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* 动画效果 */
+.shake {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+    20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+/* 游戏页面响应式 */
+@media (max-width: 1200px) {
+    .game-main {
+        grid-template-columns: 1fr;
+    }
+
+    .players-panel, .side-panel {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-header {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .action-row {
+        flex-direction: column;
+    }
+
+    .btn-action {
+        max-width: none;
+        width: 100%;
+    }
+
+    .bullet-display .count {
+        font-size: 2rem;
+    }
+}
